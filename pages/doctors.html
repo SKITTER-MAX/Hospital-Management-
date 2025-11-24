@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - HealthCare Plus</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Additional styles specific to doctors page */
+        .page-header {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9));
+            color: white;
+            text-align: center;
+            padding: 100px 20px 60px;
+            margin-top: 70px;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .doctor-image {
+            height: 300px;
+            background-color: #f5f7fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .doctor-card:hover .doctor-image img {
+            transform: scale(1.05);
+        }
+        
+        .doctor-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #888;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .doctor-info {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .doctor-info h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+        
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 1rem;
+        }
+        
+        .doctor-bio {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .doctor-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .doctor-social a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f5f7fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .doctor-social a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .doctor-details {
+            display: none;
+            padding: 0 25px 25px;
+            text-align: left;
+        }
+        
+        .doctor-details h4 {
+            color: #2c3e50;
+            margin: 20px 0 10px;
+            font-size: 1.1rem;
+        }
+        
+        .doctor-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .doctor-details li {
+            margin-bottom: 8px;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .doctor-details li i {
+            color: var(--primary-color);
+            margin-right: 8px;
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+        
+        .view-more {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 0;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        
+        .view-more:hover {
+            color: var(--secondary-color);
+        }
+        
+        .view-more i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .doctor-card.active .view-more i {
+            transform: rotate(180deg);
+        }
+        
+        @media (max-width: 768px) {
+            .doctors-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        .page-header {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9));
+            color: white;
+            text-align: center;
+            padding: 100px 20px 60px;
+            margin-top: 70px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Doctors Section */
+        .doctors-section {
+            padding: 60px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-header h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Doctors Grid */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 15px;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .doctor-image {
+            height: 300px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .doctor-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #888;
+            margin: 0 auto;
+        }
+        
+        .doctor-info {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .doctor-info h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+        
+        .doctor-specialty {
+            color: #1a73e8;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .doctor-bio {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a73e8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #1557b0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .doctors-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><a href="../index.html">Health<span>Care</span>Plus</a></h1>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html" class="active">Doctors</a></li>
+                        <li><a href="appointment.html" class="btn btn-primary">Book Appointment</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Expert Doctors</h1>
+            <p>Meet our team of highly qualified healthcare professionals</p>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Meet Our Specialists</h2>
+                <p>Dedicated to providing the best healthcare services with compassion and expertise</p>
+            </div>
+            
+            <div class="doctors-grid">
+                <!-- Doctor 1 -->
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="../assets/images/doctor1.jpg" alt="Dr. Sarah Johnson" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <span class="doctor-specialty">Cardiologist</span>
+                        <p class="doctor-bio">With over 15 years of experience in cardiology, Dr. Johnson specializes in interventional procedures and preventive cardiology.</p>
+                        
+                        <div class="doctor-social">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                        
+                        <button class="view-more">View Details <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="doctor-details">
+                            <h4>Education</h4>
+                            <ul>
+                                <li><i class="fas fa-graduation-cap"></i> MD, Harvard Medical School</li>
+                                <li><i class="fas fa-certificate"></i> Board Certified in Cardiology</li>
+                                <li><i class="fas fa-award"></i> Fellowship in Interventional Cardiology</li>
+                            </ul>
+                            
+                            <h4>Specializations</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Interventional Cardiology</li>
+                                <li><i class="fas fa-check-circle"></i> Heart Failure Management</li>
+                                <li><i class="fas fa-check-circle"></i> Preventive Cardiology</li>
+                            </ul>
+                            
+                            <h4>Availability</h4>
+                            <ul>
+                                <li><i class="far fa-calendar-alt"></i> Monday - Friday: 9:00 AM - 5:00 PM</li>
+                                <li><i class="fas fa-phone-alt"></i> (555) 123-4567</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="appointment.html" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <!-- Doctor 2 -->
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="../assets/images/doctor2.jpg" alt="Dr. Michael Chen" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <span class="doctor-specialty">Neurologist</span>
+                        <p class="doctor-bio">Dr. Chen is a board-certified neurologist with expertise in treating complex neurological disorders and movement disorders.</p>
+                        
+                        <div class="doctor-social">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                        
+                        <button class="view-more">View Details <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="doctor-details">
+                            <h4>Education</h4>
+                            <ul>
+                                <li><i class="fas fa-graduation-cap"></i> MD, Johns Hopkins University</li>
+                                <li><i class="fas fa-certificate"></i> Board Certified in Neurology</li>
+                                <li><i class="fas fa-award"></i> Fellowship in Movement Disorders</li>
+                            </ul>
+                            
+                            <h4>Specializations</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Movement Disorders</li>
+                                <li><i class="fas fa-check-circle"></i> Neuromuscular Medicine</li>
+                                <li><i class="fas fa-check-circle"></i> Headache Medicine</li>
+                            </ul>
+                            
+                            <h4>Availability</h4>
+                            <ul>
+                                <li><i class="far fa-calendar-alt"></i> Monday - Thursday: 8:00 AM - 4:00 PM</li>
+                                <li><i class="fas fa-phone-alt"></i> (555) 234-5678</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="appointment.html" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <!-- Doctor 3 -->
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="../assets/images/doctor3.jpg" alt="Dr. Emily Wilson" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Emily Wilson</h3>
+                        <span class="doctor-specialty">Orthopedic Surgeon</span>
+                        <p class="doctor-bio">Specializing in joint replacement and sports medicine with a focus on minimally invasive techniques and rapid recovery.</p>
+                        
+                        <div class="doctor-social">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                        
+                        <button class="view-more">View Details <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="doctor-details">
+                            <h4>Education</h4>
+                            <ul>
+                                <li><i class="fas fa-graduation-cap"></i> MD, Stanford University</li>
+                                <li><i class="fas fa-certificate"></i> Board Certified in Orthopedic Surgery</li>
+                                <li><i class="fas fa-award"></i> Fellowship in Joint Replacement</li>
+                            </ul>
+                            
+                            <h4>Specializations</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Joint Replacement</li>
+                                <li><i class="fas fa-check-circle"></i> Sports Medicine</li>
+                                <li><i class="fas fa-check-circle"></i> Arthroscopic Surgery</li>
+                            </ul>
+                            
+                            <h4>Availability</h4>
+                            <ul>
+                                <li><i class="far fa-calendar-alt"></i> Tuesday - Saturday: 8:30 AM - 5:00 PM</li>
+                                <li><i class="fas fa-phone-alt"></i> (555) 345-6789</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="appointment.html" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <!-- Doctor 4 - Robert Taylor -->
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="../assets/images/robert-taylor.jpg" alt="Dr. Robert Taylor" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Robert Taylor</h3>
+                        <span class="doctor-specialty">Pediatrician</span>
+                        <p class="doctor-bio">Dedicated to providing compassionate, family-centered care for infants, children, and adolescents with a focus on preventive care.</p>
+                        
+                        <div class="doctor-social">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                        
+                        <button class="view-more">View Details <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="doctor-details">
+                            <h4>Education</h4>
+                            <ul>
+                                <li><i class="fas fa-graduation-cap"></i> MD, University of California</li>
+                                <li><i class="fas fa-certificate"></i> Board Certified in Pediatrics</li>
+                                <li><i class="fas fa-award"></i> Fellowship in Pediatric Care</li>
+                            </ul>
+                            
+                            <h4>Specializations</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Newborn Care</li>
+                                <li><i class="fas fa-check-circle"></i> Adolescent Medicine</li>
+                                <li><i class="fas fa-check-circle"></i> Pediatric Nutrition</li>
+                            </ul>
+                            
+                            <h4>Availability</h4>
+                            <ul>
+                                <li><i class="far fa-calendar-alt"></i> Monday - Friday: 8:00 AM - 6:00 PM</li>
+                                <li><i class="fas fa-phone-alt"></i> (555) 456-7890</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="appointment.html" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" style="background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9)); color: white; padding: 80px 0; text-align: center;">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">Can't Find the Right Doctor?</h2>
+            <p style="max-width: 700px; margin: 0 auto 30px; font-size: 1.1rem;">Our team is here to help you find the perfect specialist for your needs. Contact us today for personalized assistance.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn" style="background: white; color: var(--primary-color); margin-right: 15px;">Contact Us</a>
+                <a href="tel:+1234567890" class="btn btn-secondary">Call Now: (123) 456-7890</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>HealthCare Plus</h3>
+                    <p>Providing quality healthcare services with compassion and excellence. Our mission is to improve the health and well-being of our community.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-departments">
+                    <h3>Departments</h3>
+                    <ul>
+                        <li><a href="departments.html#cardiology"><span style="display: inline-block; width: 24px; text-align: center;">❤️</span> Cardiology</a></li>
+                        <li><a href="departments.html#neurology"><span style="display: inline-block; width: 24px; text-align: center;">🧠</span> Neurology</a></li>
+                        <li><a href="departments.html#orthopedics"><span style="display: inline-block; width: 24px; text-align: center;">🦴</span> Orthopedics</a></li>
+                        <li><a href="departments.html#pediatrics"><span style="display: inline-block; width: 24px; text-align: center;">👶</span> Pediatrics</a></li>
+                        <li><a href="departments.html#radiology"><span style="display: inline-block; width: 24px; text-align: center;">📷</span> Radiology</a></li>
+                        <li><a href="departments.html"><span style="display: inline-block; width: 24px; text-align: center;">🏥</span> View All</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Medical Center Drive, Health City, HC 12345</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                    <p><i class="fas fa-envelope"></i> info@healthcareplus.com</p>
+                    <p><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 8:00 PM</p>
+                    <p><i class="fas fa-ambulance"></i> Emergency: (123) 456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> HealthCare Plus. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle -->
+    <input type="checkbox" id="menu-toggle" class="hidden-checkbox">
+    <label for="menu-toggle" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+        <i class="fas fa-times"></i>
+    </label>
+    
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Toggle doctor details
+        document.querySelectorAll('.view-more').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.doctor-card');
+                const details = card.querySelector('.doctor-details');
+                
+                if (details.style.display === 'block') {
+                    details.style.display = 'none';
+                    card.classList.remove('active');
+                    this.innerHTML = 'View Details <i class="fas fa-chevron-down"></i>';
+                } else {
+                    details.style.display = 'block';
+                    card.classList.add('active');
+                    this.innerHTML = 'Hide Details <i class="fas fa-chevron-up"></i>';
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Fallback for missing images
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.doctor-image img').forEach(img => {
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const avatar = this.nextElementSibling;
+                    if (avatar && avatar.classList.contains('doctor-avatar')) {
+                        avatar.style.display = 'flex';
+                    }
+                };
+                
+                // Trigger error check for images that might have failed before the handler was attached
+                if (!img.complete || typeof img.naturalWidth === 'undefined' || img.naturalWidth === 0) {
+                    img.dispatchEvent(new Event('error'));
+                }
+            });
+        });
+    </script>
+</body>
+</html>

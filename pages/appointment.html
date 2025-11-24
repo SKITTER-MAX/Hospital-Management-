@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment - HealthCare Plus</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Appointment Page Specific Styles */
+        .page-header {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9)), url('../assets/images/appointment-hero.jpg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 150px 20px 80px;
+            margin-top: 80px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .appointment-section {
+            padding: 80px 0;
+        }
+        
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        
+        .appointment-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .appointment-form h2 {
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .appointment-info {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .info-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-box h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-box h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .info-details p {
+            margin-bottom: 15px;
+            color: #555;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-details i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            margin-top: 4px;
+        }
+        
+        .emergency-contact-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .emergency-contact-box h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .emergency-contact-box p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .emergency-number {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--secondary-color);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .emergency-number i {
+            color: #ff3d00;
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .emergency-number:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .working-hours {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .working-hours tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .working-hours tr:last-child {
+            border-bottom: none;
+        }
+        
+        .working-hours td {
+            padding: 10px 0;
+            color: #555;
+        }
+        
+        .working-hours td:last-child {
+            text-align: right;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+        
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .success-message i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .success-message h3 {
+            margin: 0 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        .success-message p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 992px) {
+            .appointment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .appointment-info {
+                order: -1;
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .appointment-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Health<span>Care</span>Plus</h1>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="appointment.html" class="btn btn-primary">Book Appointment</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Book an Appointment</h1>
+            <p>Schedule your visit with our healthcare professionals</p>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-container">
+                <div class="appointment-form">
+                    <h2><i class="far fa-calendar-alt"></i> Request Appointment</h2>
+                    
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Appointment Request Sent!</h3>
+                        <p>We've received your appointment request. Our team will contact you shortly to confirm your appointment.</p>
+                    </div>
+                    
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span class="required">*</span></label>
+                                <input type="text" id="firstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span class="required">*</span></label>
+                                <input type="text" id="lastName" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Preferred Date <span class="required">*</span></label>
+                                <input type="date" id="appointmentDate" class="form-control" required min="">
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Preferred Time <span class="required">*</span></label>
+                                <select id="appointmentTime" class="form-control" required>
+                                    <option value="" disabled selected>Select Time</option>
+                                    <option value="09:00 AM">09:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="department">Department <span class="required">*</span></label>
+                            <select id="department" class="form-control" required>
+                                <option value="" disabled selected>Select Department</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="radiology">Radiology</option>
+                                <option value="emergency">Emergency Medicine</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="doctor">Preferred Doctor (Optional)</label>
+                            <select id="doctor" class="form-control">
+                                <option value="" selected>Any Available Doctor</option>
+                                <option value="dr-john">Dr. Sarah Johnson (Cardiology)</option>
+                                <option value="dr-michael">Dr. Michael Chen (Neurology)</option>
+                                <option value="dr-emily">Dr. Emily Wilson (Orthopedics)</option>
+                                <option value="dr-robert">Dr. Robert Taylor (Pediatrics)</option>
+                                <option value="dr-lisa">Dr. Lisa Wong (Radiology)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reason">Reason for Visit <span class="required">*</span></label>
+                            <select id="reason" class="form-control" required>
+                                <option value="" disabled selected>Select Reason</option>
+                                <option value="consultation">General Consultation</option>
+                                <option value="follow-up">Follow-up Visit</option>
+                                <option value="routine-check">Routine Check-up</option>
+                                <option value="symptoms">Specific Symptoms</option>
+                                <option value="test-results">Test Results Discussion</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Additional Information</label>
+                            <textarea id="message" class="form-control" placeholder="Please provide any additional details about your condition or concerns"></textarea>
+                        </div>
+                        
+                        <div class="form-group form-check">
+                            <input type="checkbox" id="terms" class="form-check-input" required>
+                            <label for="terms" class="form-check-label">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> <span class="required">*</span></label>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Book Appointment</button>
+                    </form>
+                </div>
+                
+                <div class="appointment-info">
+                    <div class="info-box">
+                        <h3><i class="fas fa-info-circle"></i> Appointment Information</h3>
+                        <div class="info-details">
+                            <p><i class="far fa-clock"></i> <strong>Hours of Operation:</strong><br>
+                            Monday - Friday: 8:00 AM - 8:00 PM<br>
+                            Saturday: 9:00 AM - 5:00 PM<br>
+                            Sunday: Closed</p>
+                            
+                            <p><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong><br>
+                            123 Medical Center Drive<br>
+                            Health City, HC 12345</p>
+                            
+                            <p><i class="fas fa-phone"></i> <strong>Phone:</strong> (123) 456-7890</p>
+                            
+                            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> appointments@healthcareplus.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3><i class="fas fa-question-circle"></i> What to Bring</h3>
+                        <ul style="padding-left: 20px; color: #555; line-height: 1.8;">
+                            <li>Photo ID</li>
+                            <li>Insurance card (if applicable)</li>
+                            <li>List of current medications</li>
+                            <li>Medical records (if first visit)</li>
+                            <li>Payment method</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="emergency-contact-box">
+                        <h3>Need Immediate Care?</h3>
+                        <p>For life-threatening emergencies, please call 911 or visit our Emergency Department immediately.</p>
+                        <a href="tel:+1234567890" class="emergency-number">
+                            <i class="fas fa-phone-alt"></i>
+                            Emergency: (123) 456-7890
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Have Questions About Your Appointment?</h2>
+                <p>Our friendly staff is here to help you schedule, reschedule, or answer any questions you may have about your upcoming visit.</p>
+                <div class="cta-buttons">
+                    <a href="tel:+1234567890" class="btn btn-primary">Call Us Now</a>
+                    <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>HealthCare Plus</h3>
+                    <p>Providing quality healthcare services with compassion and excellence. Our mission is to improve the health and well-being of our community.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-departments">
+                    <h3>Our Departments</h3>
+                    <ul>
+                        <li><a href="departments.html#cardiology">Cardiology</a></li>
+                        <li><a href="departments.html#neurology">Neurology</a></li>
+                        <li><a href="departments.html#orthopedics">Orthopedics</a></li>
+                        <li><a href="departments.html#pediatrics">Pediatrics</a></li>
+                        <li><a href="departments.html#radiology">Radiology</a></li>
+                        <li><a href="departments.html#emergency">Emergency</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Medical Center Drive, Health City, HC 12345</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                    <p><i class="fas fa-envelope"></i> info@healthcareplus.com</p>
+                    <p><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 8:00 PM</p>
+                    <p><i class="fas fa-ambulance"></i> Emergency: (123) 456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> HealthCare Plus. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle -->
+    <input type="checkbox" id="menu-toggle" class="hidden-checkbox">
+    <label for="menu-toggle" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+        <i class="fas fa-times"></i>
+    </label>
+    
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Set minimum date for appointment (tomorrow)
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        // Format date as YYYY-MM-DD
+        const minDate = tomorrow.toISOString().split('T')[0];
+        document.getElementById('appointmentDate').min = minDate;
+        
+        // Handle form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 10 seconds
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
